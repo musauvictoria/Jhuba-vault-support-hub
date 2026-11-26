@@ -37,7 +37,8 @@
                   <span class="queue-item-top"><strong>{{ request.reference }}</strong><span class="status-pill" [attr.data-status]="request.status">{{ statusLabel(request.status) }}</span></span>
                   <span class="queue-item-title">{{ request.title }}</span>
                   <span class="queue-item-meta">{{ request.requester.fullName }} · {{ categoryLabel(request.category) }}</span>
-                  <span class="queue-item-date">Updated {{ formatDate(request.updatedAt) }}</span>
+                  <span class="queue-item-date">Submitted {{ formatDateTime(request.createdAt) }}</span>
+                  <span class="queue-item-action">Select to review and reply <i class="pi pi-arrow-right" aria-hidden="true"></i></span>
                 </button>
               }
             } @else {
@@ -55,8 +56,9 @@
             <div class="requester-card">
               <span class="requester-avatar">{{ request.requester.fullName.slice(0, 1).toUpperCase() }}</span>
               <div><strong>{{ request.requester.fullName }}</strong><span>{{ request.requester.email }} · {{ request.project.name }}</span>@if (request.assignedTo) { <small class="assigned-owner">Assigned to {{ request.assignedTo.fullName }}</small> }</div>
-              <time>{{ formatDate(request.createdAt) }}</time>
+              <time [attr.datetime]="request.createdAt">Submitted {{ formatDateTime(request.createdAt) }}</time>
             </div>
+            @if (request.status !== SupportStatus.CLOSED && request.status !== SupportStatus.DECLINED) { <a class="reply-shortcut" href="#admin-reply"><i class="pi pi-reply" aria-hidden="true"></i> Reply to innovator <i class="pi pi-arrow-down" aria-hidden="true"></i></a> }
             <div class="request-description"><h3>What they need help with</h3><p>{{ request.description }}</p>@if (request.details?.['categoryContext']) { <h3>Category details</h3><p>{{ request.details?.['categoryContext'] }}</p> }</div>
 
             <section class="conversation" aria-labelledby="conversation-heading">
@@ -65,7 +67,7 @@
                 <div class="reply-list">
                   @for (update of request.updates; track update.id) {
                     <article class="reply-card" [class.internal-reply]="update.visibility === 'INTERNAL'" [class.status-update]="update.kind === 'STATUS_CHANGE'">
-                      <div class="reply-meta"><strong>{{ update.author.fullName }}</strong><span class="reply-role">{{ update.visibility === 'INTERNAL' ? 'Internal note' : updateKindLabel(update.kind) }}</span><time>{{ formatDate(update.createdAt) }}</time></div>
+                      <div class="reply-meta"><strong>{{ update.author.fullName }}</strong><span class="reply-role">{{ update.visibility === 'INTERNAL' ? 'Internal note' : updateKindLabel(update.kind) }}</span><time>{{ formatDateTime(update.createdAt) }}</time></div>
                       <p>{{ update.body }}</p>
                     </article>
                   }
@@ -98,7 +100,7 @@
               </div>
             </section>
           } @else {
-            <div class="detail-empty"><span><i class="pi pi-comments" aria-hidden="true"></i></span><h2>Select a request</h2><p>Choose an innovator request from the queue to review the details and respond.</p></div>
+            <div class="detail-empty"><span><i class="pi pi-comments" aria-hidden="true"></i></span><h2>Select a request</h2><p>Click a request in the queue to view its details, submission time, conversation, and reply box.</p></div>
           }
         </section>
       </div>

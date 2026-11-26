@@ -330,6 +330,13 @@ export class SupportHubPageComponent implements OnInit {
     return new Intl.DateTimeFormat('en-KE', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value));
   }
 
+  protected formatDateTime(value: string): string {
+    return new Intl.DateTimeFormat('en-KE', {
+      day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit',
+      timeZone: 'Africa/Nairobi', timeZoneName: 'short'
+    }).format(new Date(value));
+  }
+
   protected updateKindLabel(kind: SupportUpdateKind): string {
     const labels: Record<SupportUpdateKind, string> = {
       [SupportUpdateKind.COMMENT]: 'Message',
